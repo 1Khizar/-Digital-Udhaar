@@ -1,21 +1,13 @@
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from app.routers import businesses, memberships, dashboards
 
-from app.core.config import get_settings
-from app.routers import foundation
+app = FastAPI(title="Digital Udhaar API")
 
-settings = get_settings()
-app = FastAPI(title="Digital Udhaar API", version="0.1.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origins,
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
-)
-app.include_router(foundation.router, prefix="/api")
+# روٹرز شامل کریں
+app.include_router(businesses.router)
+app.include_router(memberships.router)
+app.include_router(dashboards.router)
 
-
-@app.get("/health", tags=["health"])
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+@app.get("/")
+def read_root():
+    return {"message": "Digital Udhaar API is running successfully!"}
