@@ -12,4 +12,5 @@
 **/.next/
 **/.pytest_cache/
 plan_extract.txt
-
+frontend-next-temp/
+frontend/frontend-backup/
